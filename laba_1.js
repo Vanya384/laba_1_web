@@ -10,7 +10,7 @@
  *   5, 5  => 25
  */
 function getRectangleArea(width, height) {
-	return width*height;
+  return width * height;
 }
 
 /**
@@ -25,7 +25,7 @@ function getRectangleArea(width, height) {
  *   0    => 0
  */
 function getCircleCircumference(radius) {
-	return 2*3.14*radius;
+  return 2 * Math.PI * radius;
 }
 
 /**
@@ -40,8 +40,8 @@ function getCircleCircumference(radius) {
  *  10, 0  => 5
  *  -3, 3  => 0
  */
-function getAverage(number1,number2) {
-	return (number1+number2)/2;
+function getAverage(value1, value2) {
+  return value1 / 2 + value2 / 2;
 }
 
 /**
@@ -58,8 +58,8 @@ function getAverage(number1,number2) {
  *   (0,0) (1,0)    => 1
  *   (-5,0) (10,-10) => 18.027756377319946
  */
-function getDistanceBetweenPoints(x1,y1,x2,y2) {
-	return Math.sqrt((x2-x1)**2 + (y2-y1)**2);
+function getDistanceBetweenPoints(x1, y1, x2, y2) {
+  return Math.hypot(x2 - x1, y2 - y1);
 }
 
 /**
@@ -74,16 +74,14 @@ function getDistanceBetweenPoints(x1,y1,x2,y2) {
  *   x + 8 = 0       => -8
  *   5*x = 0         => 0
  */
-function getLinearEquationRoot(a,b) {
-	if(b === 0){
-		return 0;}
-	return -b/a;
+function getLinearEquationRoot(a, b) {
+  return -b / a || 0;
 }
 
 /**
  * Returns an angle (in radians) between two vectors given by xi and yi,
  * coordinates in Cartesian plane.
- * See details https://en.wikipedia.org/wiki/Euclidean_vector#Representations
+ * See details https://wikipedia.org
  *
  * @param {number} x1
  * @param {number} y1
@@ -97,20 +95,12 @@ function getLinearEquationRoot(a,b) {
  *   (0,-1) (1,0)    => π/2
  *   (0,1) (0,1)     => 0
  */
-function getAngleBetweenVectors(x1,y1,x2,y2,x3,y3,x4,y4) {
-	a1 = x2-x1;
-	b1 = y2-y1;
-	a2 = x4-x3;
-	b2 = y4-y3;
-	v1=Math.sqrt(a1**2 + b1**2);
-	v2=Math.sqrt(a2**2 + b2**2);
-	c = Math.sqrt((x4-x2)**2 + (y4-y2)**2);
-	cosinus = (c**2 – v1**2 – v2**2)/(-2*v1*v2);
-	if (Math.abs(cosinus) >1){
-		return 0;}
-	else{
-		return acos(cosinus);
+function getAngleBetweenVectors(x1, y1, x2, y2) {
+  const dot = x1 * x2 + y1 * y2;
+  const mag = Math.hypot(x1, y1) * Math.hypot(x2, y2);
+  return Math.acos(dot / mag);
 }
+
 /**
  * Returns a last digit of a integer number.
  * The input parameter will always be greater than or equal to zero and will be in decimal notation.
@@ -202,14 +192,10 @@ function roundToPowerOfTen(num, pow) {
 function isPrime(n) {
   if (n <= 1){
      return false;}
-  if (n <= 3){
-     return true;}
-  if (n % 2 === 0 || n % 3 === 0){
-     return false;}
-
-  for (let i = 5; i * i <= n; i += 6) {
-    if (n % i === 0 || n % (i + 2) === 0){
-         return false;}
+  for (let i = 2; i <= Math.sqrt(n); i++) {
+    if (n % i === 0) {
+      return false;
+    }
   }
   return true;
 }
@@ -230,8 +216,8 @@ function isPrime(n) {
  *   toNumber(new Number(42), 0) => 42
  */
 function toNumber(value, def) {
-  const num = Number(value);
-  return Number.isNaN(num) || value === null ? def : num;
+  const num = parseFloat(value);
+  return Number.isNaN(num) ? def : num;
 }
 
 /**
@@ -263,7 +249,8 @@ function getCube(num) {
  *   10 => 55
  */
 function getFibonacciNumber(index) {
-  if (index <= 1) return index;
+  if (index <= 1){
+     return index;}
   let a = 0;
   let b = 1;
   for (let i = 2; i <= index; i += 1) {
@@ -300,11 +287,14 @@ function getSumToN(n) {
  */
 function getSumOfDigits(num) {
   let sum = 0;
-  let n = Math.abs(num);
-  while (n > 0) {
-    sum += n % 10;
-    n = Math.floor(n / 10);
+  let str = String(num);
+  for (let i = 0; i < str.length; i++) {
+    if (str[i] === '-') {
+      continue;
+    }
+    sum = sum + Number(str[i]);
   }
+
   return sum;
 }
 
@@ -320,7 +310,19 @@ function getSumOfDigits(num) {
  *   15  => false
  */
 function isPowerOfTwo(num) {
-  return num > 0 && (num & (num - 1)) === 0;
+  if (num <= 0) {
+    return false;
+  }
+
+  while (num % 2 === 0) {
+    num = num / 2;
+  }
+
+  if (num === 1) {
+    return true;
+  }
+
+  return false;
 }
 
 /**
@@ -427,7 +429,7 @@ function getNumberValue(number) {
  * '5'      => false
  */
 function isNumber(number) {
-  return Number.isFinite(number);
+  return typeof number === 'number' && Number.isFinite(number);
 }
 
 /**
@@ -523,108 +525,3 @@ function roundToLargestInteger(number) {
 /**
  * Returns the value of a number rounded to the nearest integer.
  *
- * @param {number} number
- * @return {number}
- *
- * @example:
- * 5.5  => 6
- * 5.4  => 5
- * -5.5 => -5
- */
-function roundToNearestInteger(number) {
-  return Math.round(number);
-}
-
-/**
- * Returns the integer part of a number by removing any fractional digits.
- *
- * @param {number} number
- * @return {number}
- *
- * @example:
- * 5.5  => 5
- * 5.4  => 5
- * -5.5 => -5
- */
-function getIntegerPartNumber(number) {
-  return Math.trunc(number);
-}
-
-/**
- * Returns the sum of numbers.
- *
- * @param {number} x1
- * @param {number} x2
- * @param {number} x3
- * @returns {number}
- *
- * @example:
- * 1, 2, 3       => 6
- * 0.1, 0.2, 0.3 => 0.6
- */
-function getSumOfNumbers(x1, x2, x3) {
-  return Number((x1 + x2 + x3).toFixed(10));
-}
-
-/**
- * Returns the largest number.
- *
- * @param {number} firstNumber
- * @param {number} secondNumber
- * @return {number}
- *
- * @example:
- * 1, 2   => 2
- * -5, -6 => -5
- * 0, 5   => 5
- */
-function getMaxNumber(firstNumber, secondNumber) {
-  return Math.max(firstNumber, secondNumber);
-}
-
-/**
- * Returns a random integer in the range from min to max.
- *
- * @param {number} min
- * @param {number} max
- * @return {number}
- *
- * @example:
- * 1, 2  => 1 | 2
- * -5, 0 => -5 | -4 | -3 | -2 | -1 | 0
- * -1, 1 => -1 | 0 | 1
- */
-function getRandomInteger(min, max) {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
-}
-
-/**
- * Returns the length of the hypotenuse of a right triangle.
- *
- * @param {number} a
- * @param {number} b
- * @return {number}
- *
- * @example:
- * 3, 4 => 5
- */
-function getHypotenuse(a, b) {
-  return Math.hypot(a, b);
-}
-
-/**
- * Returns count of odd numbers from zero to the resulting number.
- * The resulting number is taken into account.
- *
- * @param {number} number
- * @return {number}
- *
- * @example:
- * 4  => 2
- * 5  => 3
- * 10 => 5
- * 15 => 8
- */
-function getCountOfOddNumbers(number) {
-  return Math.ceil(Math.abs(number) / 2);
-}
