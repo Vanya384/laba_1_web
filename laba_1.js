@@ -263,16 +263,13 @@ function getCube(num) {
  *   10 => 55
  */
 function getFibonacciNumber(index) {
-  if (index <= 1){ 
-    return index;}
-  let prev = 0;
-  let curr = 1;
+  if (index <= 1) return index;
+  let a = 0;
+  let b = 1;
   for (let i = 2; i <= index; i += 1) {
-    const next = prev + curr;
-    prev = curr;
-    curr = next;
+    [a, b] = [b, a + b];
   }
-  return curr;
+  return b;
 }
 
 /**
